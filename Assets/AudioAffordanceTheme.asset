@@ -29,10 +29,10 @@ MonoBehaviour:
       stateEntered: {fileID: 0}
       stateExited: {fileID: 0}
     - stateName: selected
-      stateEntered: {fileID: 0}
+      stateEntered: {fileID: 8300000, guid: 113ee460fadc340e4957a7404a9fbb27, type: 3}
       stateExited: {fileID: 0}
     - stateName: activated
-      stateEntered: {fileID: 0}
+      stateEntered: {fileID: 8300000, guid: 8cf95e9f7efcdac46bcf9d6f730b0831, type: 3}
       stateExited: {fileID: 0}
     - stateName: focused
       stateEntered: {fileID: 0}
