@@ -12,7 +12,6 @@ public class PlayerController4 : MonoBehaviour
     public bool hasPowerup = false;
     public GameObject powerupIndicator;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         controls = new InputSystem_Actions();
@@ -26,11 +25,22 @@ public class PlayerController4 : MonoBehaviour
         Debug.Log(controls.Player.Move);
     }
 
+    private void OnDisable()
+    {
+        controls?.Disable();
+    }
+
+    private void OnDestroy()
+    {
+        controls?.Dispose();
+        controls = null;
+    }
+
     private void Update()
     {
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
 
-        float forwardInput = -moveInput.y; 
+        float forwardInput = -moveInput.y;
 
         playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
 
@@ -57,7 +67,7 @@ public class PlayerController4 : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.CompareTag("Enemy") && hasPowerup)
+        if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
             Rigidbody enemyRigidbody = collision.gameObject.GetComponent<Rigidbody>();
 
@@ -65,7 +75,7 @@ public class PlayerController4 : MonoBehaviour
 
             enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
 
-            Debug.Log("Collided with: " + collision.gameObject.name + "with powerup set to " + hasPowerup); 
+            Debug.Log("Collided with: " + collision.gameObject.name + " with powerup set to " + hasPowerup);
         }
     }
 }

@@ -39,10 +39,11 @@ public class GameManager : MonoBehaviour
 
     public void Replay()
     {
+        Debug.Log("Restarting entire game...");
+
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        string currentScene = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene(currentScene);
     }
 }

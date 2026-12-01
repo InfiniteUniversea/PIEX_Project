@@ -5,7 +5,7 @@ public class RotateCamera : MonoBehaviour
     public float rotationSpeed = 150f;
 
     private InputSystem_Actions controls;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Awake()
     {
         controls = new InputSystem_Actions();
@@ -15,6 +15,17 @@ public class RotateCamera : MonoBehaviour
     {
         controls.Player.Enable();
         Debug.Log(controls.Player.Move);
+    }
+
+    private void OnDisable()
+    {
+        controls?.Disable();
+    }
+
+    private void OnDestroy()
+    {
+        controls?.Dispose();
+        controls = null;
     }
 
     private void Update()
