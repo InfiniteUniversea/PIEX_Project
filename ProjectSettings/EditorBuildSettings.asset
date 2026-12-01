@@ -21,5 +21,8 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.input.settings: {fileID: 11400000, guid: a692cf3b88f464940955bfb8c175e3e2, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: de8c70040d1c74187b0a08289e5df3c9, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 4f55e77a8e2d845b3967c896375eed9a, type: 2}
   m_UseUCBPForAssetBundles: 0
