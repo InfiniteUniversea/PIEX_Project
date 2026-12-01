@@ -769,7 +769,7 @@ MonoBehaviour:
       - stateName: focused
         stateEntered: {fileID: 0}
         stateExited: {fileID: 0}
-    m_Variable: {fileID: 0}
+    m_Variable: {fileID: 11400000, guid: d924805a802de4fbab452af1880706fe, type: 2}
   m_AudioSource: {fileID: 573343189}
 --- !u!82 &573343189
 AudioSource:
