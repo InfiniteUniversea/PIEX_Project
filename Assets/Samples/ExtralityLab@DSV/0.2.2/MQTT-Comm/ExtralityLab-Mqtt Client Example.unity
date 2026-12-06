@@ -5202,7 +5202,7 @@ MonoBehaviour:
   autoConnect: 1
   mqttUserName: 
   mqttPassword: 
-  publishTopicName: PIEX/loli6131/digital
+  publishTopicName: 3858/boardLED
   subscribedTopic: PIEX/loli6131/message
 --- !u!1 &1971232768
 GameObject:
