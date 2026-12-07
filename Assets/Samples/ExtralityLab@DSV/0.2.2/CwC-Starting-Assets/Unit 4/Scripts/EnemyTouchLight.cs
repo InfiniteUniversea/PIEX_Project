@@ -21,7 +21,6 @@ public class EnemyTouchLight : MonoBehaviour
         if (isRed && Time.time - lastTouch > 0.3f) { isRed = false; Send("green"); }
     }
     
-
     void Send(string m)
     {
         try { if (mqtt != null) mqtt.PublishTopicValue(m); }
