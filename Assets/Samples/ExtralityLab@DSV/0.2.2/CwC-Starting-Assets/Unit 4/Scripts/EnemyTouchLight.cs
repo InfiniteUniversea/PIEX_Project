@@ -20,6 +20,7 @@ public class EnemyTouchLight : MonoBehaviour
         if (!sentFirst && Time.time > 3f) { sentFirst = true; Send("green"); }
         if (isRed && Time.time - lastTouch > 0.3f) { isRed = false; Send("green"); }
     }
+    
 
     void Send(string m)
     {
