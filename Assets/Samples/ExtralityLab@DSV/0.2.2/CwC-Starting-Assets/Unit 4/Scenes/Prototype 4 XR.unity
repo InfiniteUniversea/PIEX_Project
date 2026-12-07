@@ -1070,6 +1070,117 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &731226076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 731226078}
+  - component: {fileID: 731226077}
+  m_Layer: 0
+  m_Name: MqttPublisher
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &731226077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 731226076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5782227dec2fc4f22b184d846f1c3a14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtralityLab.MqttClientExampleBidirectional
+  brokerAddress: test.mosquitto.org
+  brokerPort: 1883
+  isEncrypted: 0
+  connectionDelay: 500
+  timeoutOnConnection: 30000
+  autoConnect: 1
+  mqttUserName: 
+  mqttPassword: 
+  publishTopicName: 3858/boardLED
+  subscribedTopic: PIEX/loli6131/unused
+--- !u!4 &731226078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 731226076}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.11887, y: 0.35891, z: 0.11188}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &809580932
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 809580934}
+  - component: {fileID: 809580933}
+  m_Layer: 0
+  m_Name: MqttClientManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &809580933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809580932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 929097cc73ad448c9b244c29d1cdec93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtralityLab.MqttClientExampleReceiveDigital
+  brokerAddress: test.mosquitto.org
+  brokerPort: 1883
+  isEncrypted: 0
+  connectionDelay: 500
+  timeoutOnConnection: 30000
+  autoConnect: 1
+  mqttUserName: 
+  mqttPassword: 
+  subscribedTopic: 3858/boardBTN
+  autoSubscribe: 1
+  virtualLightRGB: {fileID: 0}
+  currentState: 0
+  blast: {fileID: 1893502566}
+--- !u!4 &809580934
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809580932}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.26487, y: 0.42998, z: 1.10609}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &923623863
 GameObject:
   m_ObjectHideFlags: 0
@@ -1873,7 +1984,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -5, z: 0}
-  m_LocalScale: {x: 90, y: 0.5, z: 90}
+  m_LocalScale: {x: 500, y: 0.5, z: 500}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2046,6 +2157,8 @@ GameObject:
   - component: {fileID: 1893502563}
   - component: {fileID: 1893502564}
   - component: {fileID: 1893502565}
+  - component: {fileID: 1893502566}
+  - component: {fileID: 1893502567}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2203,6 +2316,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FallGameOver
   restartCanvas: {fileID: 589178796}
   fallY: -10
+--- !u!114 &1893502566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893502558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 480dd248b66e94ff39db145d2c49eb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Blast
+  radius: 30
+  force: 25
+--- !u!114 &1893502567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893502558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a20fd0992c3463aadc5f5383f4e67a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTouchLight
+  mqtt: {fileID: 731226077}
 --- !u!1 &1919758022
 GameObject:
   m_ObjectHideFlags: 0
@@ -2511,3 +2651,5 @@ SceneRoots:
   - {fileID: 1919758025}
   - {fileID: 1570093526}
   - {fileID: 418775019}
+  - {fileID: 809580934}
+  - {fileID: 731226078}

@@ -15,6 +15,9 @@ namespace ExtralityLab
         public Light virtualLightRGB;
         public bool currentState = false;
 
+        public Blast blast;
+        private float lastBlast = -1f;
+
         private List<string> eventMessages = new List<string>();
 
         protected override void Start()
@@ -87,23 +90,34 @@ namespace ExtralityLab
             UnsubscribeTopics();
         }
 
+        // private void ProcessMessage(string msg)
+        // {
+        //     Debug.Log($"MQTT Subscription {subscribedTopic} received: " + msg);
+
+        //     // Remap a string from "1" or "0" into a string "true" or "false".
+        //     if (msg.CompareTo("0") == 0) msg = "true"; // Not-pressed
+        //     if (msg.CompareTo("1") == 0) msg = "false"; // Pressed
+            
+        //     bool parseValid = bool.TryParse(msg, out currentState);
+        //     if (parseValid)
+        //     {
+        //         // Activate the light bulb based on 
+        //         virtualLightRGB.enabled = bool.Parse(msg);
+        //     }
+        //     else
+        //     {
+        //         Debug.Log($"Error parsing bool from message: {msg}");
+        //     }
+        // }
+
         private void ProcessMessage(string msg)
         {
             Debug.Log($"MQTT Subscription {subscribedTopic} received: " + msg);
 
-            // Remap a string from "1" or "0" into a string "true" or "false".
-            if (msg.CompareTo("0") == 0) msg = "true"; // Not-pressed
-            if (msg.CompareTo("1") == 0) msg = "false"; // Pressed
-            
-            bool parseValid = bool.TryParse(msg, out currentState);
-            if (parseValid)
+            if (blast != null && Time.time - lastBlast > 0.5f)
             {
-                // Activate the light bulb based on 
-                virtualLightRGB.enabled = bool.Parse(msg);
-            }
-            else
-            {
-                Debug.Log($"Error parsing bool from message: {msg}");
+                lastBlast = Time.time;
+                blast.DoBlast();
             }
         }
         
